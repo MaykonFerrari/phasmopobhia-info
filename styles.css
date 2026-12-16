@@ -211,3 +211,88 @@ nav a.active {
     background: #c4b5fd;
     transform: translateY(-2px);
 }
+
+/* Dispositivos portáteis */
+
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 12.8125rem;
+    }
+
+    .content {
+        margin-left: 12.8125rem;
+        padding: 0 25px;
+    }
+
+    .hero {
+        margin: 56px 0 40px;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 16px;
+        display: block;
+    }
+
+    .brand {
+        justify-content: center;
+    }
+
+    nav {
+        display: flex;
+        overflow: auto;
+        margin: 18px 0 0;
+        gap: 4px;
+    }
+
+    nav a {
+        white-space: nowrap;
+        padding: 10px;
+        font-size: 0.75rem;
+    }
+
+    .sidebar-note {
+        display: none;
+    }
+
+    .content {
+        margin: 0;
+        padding: 0 15px;
+    }
+
+    .hero {
+        max-width: none;
+        margin: 32px 0 40px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+
+    .hero-texto {
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+
+    .hero-texto + .hero-texto {
+        margin-top: 24px;
+    }
+
+    .btn {
+        display: block;
+        width: 100%;
+        margin-top: 28px;
+        padding: 16px 20px;
+        text-align: center;
+    }
+}
