@@ -1,36 +1,57 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phasmopobhia</title>
+    <title>Início | Phasmophobia Info</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="acessibilidade.css">
+    <script src="scripts/acessibilidade.js"></script>
 </head>
 <body class="body_principal">
-    <header>
-        <ul class="lista__pai">
-            <li class="cabecalho__itens">
-                <a href="ghosts.html" class="cabecalho">Fantasmas</a>
-            </li>
-            <a href="index.html" class="phasmopobhia">Phasmopobhia</a>
-            <li class="cabecalho__itens">
-                <a class="cabecalho" href="#">EM ANDAMENTO</a>
-            </li>
-        </ul>
-    </header>
-    <main>
-        <div class="main_texto">
-            <img class="fundo_cinza" src="imagens/fundoCinza.jpg" alt="Fundo Cinza">
-            <h1 class="texto_sobre">Objetivo deste site de Phasmobophia</h1>
-            <p class="texto_informacao">O principal objetivo da criação deste site é para ajudar aqueles que estão começando no jogo, mostrando as principais características de específicos
-                fantasmas para facil identificaçao, algumas curiosidades sobre os itens para facilitar na hora de usar e não ser pego desprevenido, e principalmente para ter obter mais
-                experîencia na área de desenvolvimento web, espero que o site possa facilitar na hora de jogar, qualquer bug, informação desatualizada/errada ou ideia para o site
-                por favor entre em contato<a href="https://docs.google.com/forms/d/e/1FAIpQLSfAyFytbqMRumrlUGMqT9taRfnPZXMtuhsFUMeFFrJcilbKRg/viewform?usp=header" target="_blank" class="contato">
-                    clicando aqui
-                </a>
-                .
-            </p>
+    <aside class="sidebar">
+        <a class="brand" href="#"><span class="brand-mark">✦</span><span>PHASMO<span class="brand-light">PHOBIA</span><small>GUIA DE INVESTIGAÇÃO</small></span></a>
+        <nav>
+            <a href="index.html" class="active"><span>Início</span></a>
+            <a href="ghosts.html"><span>Fantasmas</span></a>
+            <a href="#"><span>Equipamentos<small>Em desenvolvimento</small></span></a>
+            <a href="#"><span>Objetos amaldiçoados<small>Em desenvolvimento</small></span></a>
+            <a href="#"><span>Dicas de investigaçao<small>Em desenvolvimento</small></span></a>
+        </nav>
+        <div class="sidebar-note">
+            <span class="pulse"></span>
+            ARQUIVO DE INVESTIGAÇÃO
+            <small>
+                Consulte as anotações durante a partida.
+            </small>
         </div>
+    </aside>
+    <main class="content">
+        <header class="topbar">
+            <span>
+                PHASMOPOBHIA INFO <b>/</b> ENCICLOPÉDIA
+            </span>
+            <div class="topbar-actions">
+                <div class="acessibilidade" role="group" aria-label="Tamanho do texto">
+                    <button type="button" id="zoom-menos" aria-label="Diminuir texto">A−</button>
+                    <button type="button" id="zoom-reset" aria-label="Voltar ao tamanho padrão do texto">100%</button>
+                    <button type="button" id="zoom-mais" aria-label="Aumentar texto">A+</button>
+                </div>
+                <a href="index.html">Sobre o projeto ↗</a>
+            </div>
+        </header>
+
+        <section class="hero">
+            <span class="hero-tag">Guia de investigação</span>
+            <h1>Bem-vindo ao <span class="destaque">Phasmophobia Info</span></h1>
+            <p class="hero-texto">
+                Este guia é um projeto pessoal para ajudar novos jogadores e também melhorar minha habilidade em HTML, CSS e JavaScript. Neste guia haverá algumas informações sobre fantasmas, mostrar como funcionam todos os equipamentos que há no jogo, os objetos amaldiçoados e algumas dicas que podem ajudar você a identificar e sair em segurança.
+            </p>
+
+            <p class="hero-texto">O site está em desenvolvimento constante, toda e qualquer crítica ou sugestão será muito bem-vinda para ajudar a melhorar o projeto.</p>
+
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAyFytbqMRumrlUGMqT9taRfnPZXMtuhsFUMeFFrJcilbKRg/viewform?usp=header" class="btn" target="_blank" rel="noopener">Feedback</a>
+        </section>
     </main>
 </body>
 </html>

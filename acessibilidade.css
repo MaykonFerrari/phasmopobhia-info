@@ -1,0 +1,58 @@
+/* Respeita o tamanho de fonte configurado no navegador; o zoom do site ajusta este valor via JS */
+html {
+    font-size: 100%;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.acessibilidade {
+    display: flex;
+    gap: 4px;
+}
+
+.acessibilidade button {
+    min-width: 2.25rem;
+    height: 1.875rem;
+    padding: 0 0.6rem;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: #c7b5e3;
+    font: 600 0.75rem 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#zoom-reset {
+    min-width: 3.25rem;
+}
+
+.acessibilidade button:hover:not(:disabled) {
+    border-color: #8063a6;
+    background: #292333;
+    color: #fff;
+}
+
+.acessibilidade button:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
+
+.acessibilidade button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+    .topbar {
+        height: auto;
+        min-height: 55px;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        padding: 10px 0;
+    }
+}
