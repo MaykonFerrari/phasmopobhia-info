@@ -212,7 +212,7 @@ nav a.active {
     color: #f1edf6;
 }
 
-.passos__descricao {
+.card__descricao {
     color: var(--muted);
     font-size: 0.875rem;
     line-height: 1.6;
@@ -668,8 +668,7 @@ nav a.active {
         font-size: 1.35rem;
     }
 
-    .card__descricao,
-    .passos__descricao {
+    .card__descricao {
         font-size: 0.8rem;
     }
 

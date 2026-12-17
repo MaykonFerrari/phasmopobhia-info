@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded', function () {
     const slider = document.getElementById('velocidade');
     const saida = document.getElementById('velocidade__valor');
@@ -14,8 +15,8 @@ document.addEventListener('DOMContentLoaded', function () {
         },
 
         bloodmoon: {
-            audio: '/audios/passos_blood_moon.mp3',
-            indice: '/audios/indice_velocidades_blood_moon.txt'
+            audio: '/audios/passos_lua_de_sangue.mp3',
+            indice: '/audios/indice_lua_de_sangue.txt'
         }
     };
 
@@ -51,17 +52,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
         for (const linha of linhas) {
             const correspondencia = linha.match(
-                /^\s*(\d{1,2}):(\d{2})\s*\|\s*([\d.,]+)\s*m\/s/i
+                /^\s*(\d{1,2}):(\d{2}(?:[.,]\d+)?)\s*\|\s*([\d.,]+)\s*m\/s(?:\s*\|\s*([\d.,]+)\s*m\/s)?/i
             );
 
             if (!correspondencia) continue;
 
             const segundos =
                 Number(correspondencia[1]) * 60 +
-                Number(correspondencia[2]);
+                Number(correspondencia[2].replace(',', '.'));
+
+            const textoVelocidade =
+                condicao === 'bloodmoon' && correspondencia[4]
+                    ? correspondencia[4]
+                    : correspondencia[3];
 
             const velocidade = Number(
-                correspondencia[3].replace(',', '.')
+                textoVelocidade.replace(',', '.')
             );
 
             dados.push([segundos, velocidade]);
@@ -281,6 +287,5 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     audio.addEventListener('ended', pararAudio);
-
     atualizar();
 });
