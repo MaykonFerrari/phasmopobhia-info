@@ -1,10 +1,16 @@
-
 const lista = document.querySelector("#lista-fantasmas");
 const busca = document.querySelector("#busca");
 const contador = document.querySelector("#contador");
 
+function normalizar(texto) {
+    return texto
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .toLocaleLowerCase("pt-BR");
+}
+
 function renderizarFantasmas() {
-    const termo = busca.value.trim().toLocaleLowerCase("pt-BR");
+    const termo = normalizar(busca.value.trim());
     const encontrados = fantasmas.filter((fantasma) => {
         const caracteristicasTexto = fantasma.caracteristicas.map((item) => {
             if (typeof item === "string") {
@@ -15,10 +21,10 @@ function renderizarFantasmas() {
                 ...(item.subcaracteristicas || [])
             ].join(" ");
         });
-        const texto = [
+        const texto = normalizar([
             fantasma.nome,
             ...caracteristicasTexto
-        ].join(" ").toLocaleLowerCase("pt-BR");
+        ].join(" "));
         return texto.includes(termo);
     });
     contador.textContent = `${encontrados.length} REGISTRO${encontrados.length === 1 ? "" : "S"}`;

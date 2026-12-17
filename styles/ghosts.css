@@ -176,7 +176,7 @@ nav a.active {
             rgba(16, 13, 22, 0.65),
             rgba(16, 13, 22, 0.2)
         ),
-        url('imagens/body.jpg') center 48% / cover;
+        url('../imagens/body.jpg') center 48% / cover;
 }
 
 .hero:after {
@@ -206,7 +206,7 @@ nav a.active {
 }
 
 .hero h1 {
-    font: 600 clamp(42px 6vw, 66px) 'Oswald', sans-serif;
+    font: 600 clamp(42px, 6vw, 66px) 'Oswald', sans-serif;
     text-transform: uppercase;
     margin: 12px 0 5px;
     letter-spacing: 2px;
@@ -231,9 +231,6 @@ nav a.active {
     font-size: 0.5625rem;
     letter-spacing: 2px;
     transform: rotate(5deg);
-}
-
-.hero-stamp {
     font: 2.5rem 'Oswald';
     display: block;
 }
@@ -464,28 +461,43 @@ footer span {
 
 /* Dispositivos portáteis */
 
+/* Tablets e telas médias */
 @media (max-width: 1100px) {
+    .content {
+        padding: 0 24px;
+    }
+
     .ghost-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
     }
 
-    .sidebar {
-        width: 12.8125rem;
+    .hero {
+        height: 15rem;
     }
 
-    .content {
-        margin-left: 12.8125rem;
-        padding: 0 25px;
+    .hero-copy {
+        left: 28px;
+        top: 38px;
+        max-width: 70%;
+    }
+
+    .hero-stamp {
+        right: 25px;
+        bottom: 20px;
     }
 }
 
+/* Celulares */
 @media (max-width: 700px) {
+    /* Barra lateral */
     .sidebar {
         position: relative;
         width: 100%;
         height: auto;
         padding: 16px;
-        display: block;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
     }
 
     .brand {
@@ -494,63 +506,197 @@ footer span {
 
     nav {
         display: flex;
-        overflow: auto;
-        margin: 18px 0 0;
-        gap: 4px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        margin-top: 18px;
     }
 
     nav a {
-        white-space: nowrap;
-        padding: 10px;
+        padding: 9px 10px;
         font-size: 0.75rem;
+        gap: 7px;
+    }
+
+    nav a small {
+        display: none;
     }
 
     .sidebar-note {
         display: none;
     }
 
+    /* Conteúdo principal */
     .content {
-        margin: 0;
-        padding: 0 15px;
+        margin-left: 0;
+        padding: 0 14px;
     }
 
     .topbar {
-        height: 55px;
+        height: auto;
+        min-height: 60px;
+        padding: 14px 0;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 0.55rem;
+        letter-spacing: 1px;
     }
 
+    /* Banner */
     .hero {
-        height: 13.75rem;
-        margin: 18px 0 28px;
+        height: 230px;
+        margin: 20px 0 28px;
+        background-position: center;
     }
 
     .hero-copy {
         left: 20px;
-        top: 35px;
+        top: 25px;
+        max-width: calc(100% - 40px);
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+
+    .hero p {
+        font-size: 0.75rem;
+        max-width: 90%;
+    }
+
+    .eyebrow {
+        font-size: 0.55rem;
     }
 
     .hero-stamp {
+        position: absolute;
         right: 15px;
-        bottom: 15px;
+        bottom: 12px;
+        top: auto;
+        font-size: 1.3rem;
+        padding: 6px 10px;
+        transform: rotate(0);
     }
 
+    /* Cabeçalho da seção */
     .section-heading {
-        align-items: start;
-        gap: 10px;
+        align-items: flex-start;
+        gap: 12px;
         flex-direction: column;
     }
 
-    .ghost-grid {
-        grid-template-columns: 1fr;
+    .section-heading h2 {
+        font-size: 1.6rem;
+    }
+
+    .section-heading p {
+        font-size: 0.75rem;
+    }
+
+    .counter {
+        padding-bottom: 0;
+    }
+
+    /* Pesquisa e filtros */
+    .tools {
+        align-items: stretch;
+        gap: 8px;
+        margin: 18px 0;
     }
 
     .search {
+        flex: 1 1 100%;
+        min-width: 0;
         max-width: none;
-        flex-basis: 100%;
     }
 
     .filter {
         flex: 1;
+        min-width: 0;
         padding: 0 8px;
-        font-size: 0.6875rem;
+        font-size: 0.75rem;
+    }
+
+    /* Cards dos fantasmas */
+    .ghost-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .ghost-card {
+        padding: 17px;
+        min-height: auto;
+    }
+
+    .ghost-top h3 {
+        font-size: 1.25rem;
+    }
+
+    .ghost-card ul {
+        font-size: 0.75rem;
+    }
+
+    .ghost-description {
+        font-size: 0.8rem;
+    }
+
+    .caracteristicas {
+        padding-left: 17px;
+    }
+
+    .sublista {
+        padding: 9px 10px 9px 20px;
+    }
+
+    .empty {
+        padding: 30px 15px;
+    }
+
+    /* Rodapé */
+    .disclaimer {
+        font-size: 0.65rem;
+        margin: 22px 0;
+    }
+
+    footer {
+        padding: 18px 0 24px;
+        font-size: 0.5rem;
+        letter-spacing: 1px;
+        line-height: 1.7;
+    }
+}
+
+/* Celulares pequenos */
+@media (max-width: 400px) {
+    .content {
+        padding: 0 10px;
+    }
+
+    .hero {
+        height: 210px;
+    }
+
+    .hero-copy {
+        left: 15px;
+        top: 25px;
+    }
+
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .hero-stamp {
+        font-size: 1.3rem;
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .filter {
+        font-size: 0.68rem;
+        padding: 0 5px;
+    }
+
+    .ghost-card {
+        padding: 14px;
     }
 }
