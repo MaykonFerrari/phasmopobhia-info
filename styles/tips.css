@@ -400,6 +400,18 @@ nav a.active {
     color: #5e2129;
 }
 
+.condicao__150 {
+    color: #FFD700;
+}
+
+.condicao__150 small {
+    color: #FFD700;
+}
+
+.velocidade_150 {
+    color: #FFD700;
+}
+
 /* Card de piscadas */
 
 .piscadas__lista {

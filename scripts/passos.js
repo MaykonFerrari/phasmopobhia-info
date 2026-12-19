@@ -17,7 +17,20 @@ document.addEventListener('DOMContentLoaded', function () {
         bloodmoon: {
             audio: '/audios/passos_lua_de_sangue.mp3',
             indice: '/audios/indice_lua_de_sangue.txt'
+        },
+
+        '150' : {
+            audio: '/audios/passos_velocidade_150.mp3',
+            indice: '/audios/indice_velocidade_150.txt'
         }
+    };
+
+    const multiplicadores = { normal: 1, bloodmoon: 1.15, '150': 1.5};
+    const rotulos = { bloodmoon: '+15%', '150': '150%' };
+    const limites = {
+        normal: ['0,40', '3,71'],
+        bloodmoon: ['0,46', '4,27'],
+        '150': ['0,60', '5,57']
     };
 
     const audio = new Audio();
@@ -32,9 +45,9 @@ document.addEventListener('DOMContentLoaded', function () {
     let temporizadorLoop = null;
 
     function obterCondicao() {
-        return document.querySelector(
-            'input[name="condicao"]:checked'
-        )?.value === 'bloodmoon' ? 'bloodmoon' : 'normal';
+        const valor = document.querySelector('input[name="condicao"]:checked')?.value;
+
+        return arquivos[valor] ? valor : 'normal';
     }
 
     async function carregarIndice(condicao) {
@@ -62,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 Number(correspondencia[2].replace(',', '.'));
 
             const textoVelocidade =
-                condicao === 'bloodmoon' && correspondencia[4]
+                condicao !== 'normal' && correspondencia[4]
                     ? correspondencia[4]
                     : correspondencia[3];
 
@@ -106,6 +119,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             audio.pause();
             audio.src = arquivos[condicao].audio;
+
             audio.load();
 
             await new Promise((resolve, reject) => {
@@ -143,33 +157,26 @@ document.addEventListener('DOMContentLoaded', function () {
         const max = Number(slider.max);
         const valor = Number(slider.value);
 
-        const bloodMoon = obterCondicao() === 'bloodmoon';
+        const condicao = obterCondicao();
 
         const velocidadeMinima = document.getElementById('velocidade_minima');
         const velocidadeMaxima = document.getElementById('velocidade_maxima');
         const velocidadePadrao = valor === 1.7 ? '  (padrão) ' : '';
 
-        if(bloodMoon) {
-            velocidadeMinima.textContent = 'Velocidade mínima: 0,46 m/s';
-            velocidadeMaxima.textContent = 'Velocidade máxima: 4,27 m/s';
-        } else {
-            velocidadeMinima.textContent = 'Velocidade mínima: 0,40 m/s';
-            velocidadeMaxima.textContent = 'Velocidade máxima: 3,71 m/s';
-        }
+        velocidadeMinima.textContent = `Velocidade mínima: ${limites[condicao][0]} m/s`;
+        velocidadeMaxima.textContent = `Velocidade máxima: ${limites[condicao][1]} m/s`;
 
-        const velocidadeFinal = bloodMoon
-            ? valor * 1.15
-            : valor;
+        const velocidadeFinal = valor * multiplicadores[condicao];
 
         const porcentagem =
             ((valor - min) / (max - min)) * 100;
 
         slider.style.setProperty('--pct', porcentagem + '%');
 
-        if (bloodMoon) {
+        if (condicao !== 'normal') {
             saida.innerHTML =
-            `<span class="velocidade_original">(${valor.toFixed(2).replace('.', ',')}${velocidadePadrao} m/s)</span>` +
-            `<span class="velocidade_bloodmoon"> +15%: ${velocidadeFinal.toFixed(2).replace('.', ',')} m/s</span>`
+               `<span class="velocidade_original">(${valor.toFixed(2).replace('.', ',')}${velocidadePadrao} m/s)</span>` +
+                `<span class="velocidade_${condicao}"> ${rotulos[condicao]}: ${velocidadeFinal.toFixed(2).replace('.', ',')} m/s</span>`;
         } else {
             saida.textContent =
                 valor.toFixed(2).replace('.', ',') + ' m/s' + velocidadePadrao;
@@ -243,10 +250,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const velocidadeOriginal = Number(slider.value);
 
-            const velocidadeProcurada =
-                condicao === 'bloodmoon'
-                    ? velocidadeOriginal * 1.15
-                    : velocidadeOriginal;
+            const velocidadeProcurada = velocidadeOriginal * multiplicadores[condicao];
 
             const trecho = encontrarVelocidade(velocidadeProcurada);
 
