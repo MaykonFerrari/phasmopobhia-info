@@ -212,6 +212,20 @@ nav a.active {
     transform: translateY(-2px);
 }
 
+/* Footer */
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 22px 0 30px;
+    color: #777482;
+    font-size: 0.5625rem;
+    letter-spacing: 2px;
+}
+
+footer span {
+    color: var(--purple)
+}
+
 /* Dispositivos portáteis */
 
 
