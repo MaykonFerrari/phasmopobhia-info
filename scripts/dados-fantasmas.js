@@ -76,7 +76,7 @@ const fantasmas = [
             "Não acelera no campo de visão do jogador.",
             "Tem como evidência obrigatória a Spirit Box.",
             "Não tem como se esconder dele, ele sempre irá para o jogador, independentemente de onde estiver.",
-            "Dentro de um raio de 1 metro do fantasma, há uma probabilidade de 33% de se ouvir uma respiração ofegante."
+            "Dentro de um raio de 1 metro do fantasma, há uma probabilidade de 33% de se ouvir uma respiração ofegante no Spirit Box."
         ]
     },
     {
